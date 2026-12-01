@@ -20,7 +20,7 @@ public class pirate
     
     public void main()
     {
-        //start with nothing inside the current path because it hastn' gone anywhere yet
+        //start with nothing inside the current path because it hastn't gone anywhere yet
         ArrayList<ArrayList<Integer> > nothingBurger = new ArrayList< >();
         for(int i = 0; i<gridLimit;i++)
         {
@@ -39,8 +39,16 @@ public class pirate
         
     }
     
-    //calling this once will get the most optimal path for ONE square
+    //calling this once will get the most optimal path for ONE starting square
     //needs x and y as parameters because those numbers change. because recusion.
+
+    /**
+     * it checks for the highest like this
+     * given the current square find the one above it, to the right and to the left and comparing it to the most optimal path. If it's anywhere below row 8 it mathmatically won't be because 8 numbers will be higher than 7 numbers if every number is positive (unless your algorithm isn't working I suppose)
+     * And so it is checking for every possibility of every square from the starting square because it will compare between the 3 options, check between that and the other 2 options (since we are recursing twice) for every square.
+     *
+     * I'm not sure if that made sense
+     */
     void maxPath(int x, int y, ArrayList<ArrayList<Integer>> path, int sum)
     {
         //adds the sum we have gotten with the stuff in the current sqaure
@@ -66,7 +74,6 @@ public class pirate
         if(y<grid[0].length-1)
         {
             maxPath(x, y+1, currentPath, newSum); //goes up
-            //or too left
             if(x>1)
             {
                 maxPath(x-1, y+1, currentPath, newSum); //goes left

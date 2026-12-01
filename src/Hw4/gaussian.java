@@ -22,6 +22,7 @@ public class gaussian{
 {1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, -42.0}};
 double[]solutions = new double[array[0].length];
 double[][] matrix = new double[array.length][array[0].length-1];
+
 //splits it into 1 arrays;
    for(int i= 0; i<array.length; i++)
    {
@@ -33,20 +34,6 @@ double[][] matrix = new double[array.length][array[0].length-1];
         matrix[i][j] = array[i][j];
      }
    }
-
-//    for(double j:solutions)
-//    {
-//     System.out.println(j);
-//    }
-//     for(double[]i : matrix)
-//     {
-//         for(double j:i)
-//         {
-//             System.out.print(j+" ");
-//         }
-//         System.out.println();
-//     }
-   
 
     // betterElimination(arrayOne,arrayTwo);
     betterElimination(matrix,solutions);
@@ -105,6 +92,26 @@ double[][] matrix = new double[array.length][array[0].length-1];
        solution[row] = (solution[row] - sum)/g;
     }
 
+    for(double[]i:answer)
+    {
+        for(double j:i)
+        {
+            if(j!=1)
+            {
+                j = 0;
+            }
+        }
+    }
+    
+    for(int i = 0; i<answer.length;i++)
+    {
+        for(int j = 0; j<answer[0].length;j++)
+        {
+            System.out.print(answer[i][j]+" ");
+        }
+        System.out.println(solution[i]);
+    }
+
     //prints solution from top to bottom;
     for(double i:solution)
     {
@@ -159,7 +166,6 @@ double[][] matrix = new double[array.length][array[0].length-1];
         for(int j = i+1; j<n;j++)
         {
             double temp = m[j][i]/m[i][i];
-                // int temp = 5;
             for(int k = n; k>=i;k--)
             {
                 m[j][k]-=(m[i][k]* temp); 
