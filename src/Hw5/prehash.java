@@ -1,16 +1,61 @@
+// import java.io.File;
+// import java.io.FileNotFoundException;
+// import java.util.Scanner;
+import java.util.HashMap;
 
 public class prehash
 {
+    HashMap<Integer,String> wordList = new HashMap<>();
     void main()
     {
-        
+        /**
+         * TODO: 
+         * still need to read file then call function
+         * need for it to loop for every word
+         */
 
-       LevitinHash("Raven",123,1000);
+            compileHashes("Raven line hello hi Raven");
+            printHashMap();
+
+        // LevitinHash("Raven", 123, 1000);
+        // for(Integer i: wordList.keySet())
+        // {
+        //     System.out.println("key: "+i+" value: "+ wordList.get(i));
+        // }
+     
     }
+    /**
+     * TODO:
+     * check for duplicates
+     */
+    void compileHashes(String line)
+    {
+        String[] lineArray = line.split(" ");
+              
+        for(String s: lineArray)
+        {
+            int hashCode = LevitinHash(s, 123, 1000);
+            while(wordList.containsKey(hashCode))
+            {
+                hashCode++;
+            }
+            
+            wordList.put(hashCode,s);
+        }   
+       
+        /*
+        for each line
+        hash the word
+        while hash number is taken
+            add one to hash 
+        
+        */
+    }
+
 
     //modulus should be prime
     int LevitinHash(String word,int constant,int modulus)
-    {
+    {       
         int h = 0;
         // int constant = 123;
         // int modulus = 1000;
@@ -20,7 +65,15 @@ public class prehash
             h = (h*constant + word.charAt(i))%modulus;
            
         }
-        System.out.println(h);
         return h;
+    }
+
+
+    void printHashMap()
+    {
+        for(Integer i: wordList.keySet())
+        {
+            System.out.println("key: " + i + " value: " + wordList.get(i));
+        }
     }
 }
