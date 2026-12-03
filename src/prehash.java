@@ -15,12 +15,14 @@ public class prehash
          */
         try
         {
-          File raven = new File("TheRavenForAlgoB26.txt");
+          File raven = new File("exampleData.txt");
           Scanner read = new Scanner(raven);
-          while(read.hasNextLine())
+          while(read.hasNext())
           {
-           compileHashes("Raven line hello hi Raven");
-           printHashMap(); 
+            /*
+            To do: 
+            */
+           compileHashes(read.next());
           }
            
         } 
@@ -28,15 +30,9 @@ public class prehash
         {
             e.printStackTrace();
         }
-            
-
-        // LevitinHash("Raven", 123, 1000);
-        // for(Integer i: wordList.keySet())
-        // {
-        //     System.out.println("key: "+i+" value: "+ wordList.get(i));
-        // }
-     
+         printHashMap(); 
     }
+
     /**
      * TODO:
      * check for duplicates
