@@ -39,8 +39,10 @@ resents the next legal position, or (01, 02, . . . , 0n) if no legal position su
       nextValidSolution(b);
     }
     return b;
-
-    /**
+   }
+   /**
+    * Pseudocode
+    * /**
      * if valid:
      *    return board
      * else
@@ -48,7 +50,6 @@ resents the next legal position, or (01, 02, . . . , 0n) if no legal position su
      *  rerun
      * 
      */
-   }
 
 
 /**

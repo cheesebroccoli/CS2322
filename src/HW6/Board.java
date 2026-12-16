@@ -150,7 +150,7 @@ public class Board
           {
             columns.add(i);
             posDiagonal.add(i+j);
-            negDiagonal.add(i-j);         
+            negDiagonal.add(i-j); 
           }
        }
       
