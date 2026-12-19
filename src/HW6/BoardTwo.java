@@ -7,8 +7,14 @@ public class BoardTwo
     {
        this.board = b;
     }
+
     public BoardTwo(BoardTwo b) {
         this.board =  b.board.clone();
+    }
+
+    public BoardTwo(int n)
+    {
+        this.board = new int[n];
     }
 
    
@@ -65,8 +71,7 @@ public class BoardTwo
     }
 
 /**
- * @param row cannot has to be <boardSize()-1
- * (ie, if it's a 4x4 grid, then put in 3 max)
+ * @param row last row.
  */
     public BoardTwo nextBoard(BoardTwo currentBoard, int row) 
     {
@@ -76,12 +81,13 @@ public class BoardTwo
         {
             return newBoard;
         }
-        //if it's between 1 and n-2. at n-1 it should recurse. at 0, it should recurse.
-        if((b[row]<newBoard.boardSize()-1 && b[row]>=0))
+        //if the row is less than boardSize() and the row above it is not a zero
+        //or if we are just at 0.
+        if(row == 0 || (b[row]<boardSize() && b[row-1] !=0)) 
         {
             b[row]++; //we want to add move the queen to the right.
             return newBoard;  
-        }  
+        }
         b[row] = 0; //might be redundant if it's just already 0
         return nextBoard(newBoard,row-1);  
     }
@@ -116,14 +122,26 @@ public class BoardTwo
         // showBoard();
         for(int i = 0; i<boardSize();i++)
         {
+            // System.out.println(i+","+(board[i]-1));
+            if(board[i] == 0)
+            {
+                break;
+            }
             int j = board[i]-1;
             if(columns.contains(j) || negDiagonal.contains(i-j) || posDiagonal.contains(i+j))
             {
+                // System.out.println("row: "+j);
+                // System.out.println("neg: "+(i-j));
+                // System.out.println("pos: "+(i+j));
                 return false;
             }
             columns.add(j);
             negDiagonal.add(i-j);
             posDiagonal.add(i+j);
+           
+            // System.out.println("columns: "+columns);
+            // System.out.println("neg: "+negDiagonal);
+            // System.out.println("pos: "+posDiagonal);
         }
         return true;
     }  
